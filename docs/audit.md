@@ -110,3 +110,53 @@ Capturas de referencia: `docs/baseline/baseline-{1440,1024,768,390}.png`.
 - Contraste: todas las combinaciones de texto pasan AA; bordes de tarjeta a `primary/45` (~3:1).
 - `copy-lint`: 0 FAIL.
 
+---
+
+# Segunda pasada: `design-taste-frontend` (`consistency.mjs`)
+
+Ejecutado contra el servidor de desarrollo con el Chromium 131 instalado a mano:
+
+```sh
+CHROME_PATH=~/Library/Caches/ms-playwright/chromium-1148/chrome-mac/Chromium.app/Contents/MacOS/Chromium \
+  node .agents/skills/design-taste-frontend/scripts/consistency.mjs \
+  http://localhost:4321 --page service --widths 1440,1024,768,390 \
+  --profile .taste-skill/chrome-check
+```
+
+| ronda | FAIL | WARN | notas |
+| --- | --- | --- | --- |
+| 1 (baseline, 1440+390) | 127 | 54 | primera pasada, sin tocar nada |
+| 2 (tras a11y + tokens) | 76 | 48 | ejecución contaminada por HMR (INCOMPLETE a 390) |
+| 3 (tras hero, jerarquía y skills) | PENDIENTE | PENDIENTE | PENDIENTE |
+
+El checker es un sistema cerrado pensado para su propio starter (`.wrap`, secciones de 100vh,
+fotografía obligatoria); una parte de sus FAIL no aplica a un CV editorial. Aun así destapó
+problemas reales que la auditoría manual no vio:
+
+| check | problema real | arreglo |
+| --- | --- | --- |
+| `empty-area` / `section-air` / `hero-screen` | el hero dependía solo del `.mp4`: sin códec H.264 (o con autoplay bloqueado) quedaba una pantalla espresso vacía | póster JPEG extraído con AVFoundation (Swift) y `poster` en ambos `<video>` |
+| `cta` | el hero no tenía acción | botón **Ver proyectos** + enlace **Contacto** |
+| `copy-fact` | el primer pantallazo no tenía dato duro | línea de plataformas `Microsoft 365 · SharePoint · SPFx · React · TypeScript` |
+| `heading-scale` | el `h2` de sección (48 px) era mayor que el `h1` (36 px) | `h1` 36/60 px, `h2` 24/48 px |
+| `stagger` | las filas de skills empezaban a 4 sangrías distintas | rejilla `categoría | pills` en `lg` |
+| `focus-visible` | el foco por teclado caía sobre enlaces del marquee fuera de pantalla | `:focus-within` devuelve el marquee al origen |
+| `overlap-text` | el badge de capítulo tapaba el título de sección | separación de 12 px |
+| `loop-pause` | movimiento continuo sin control de pausa (WCAG 2.2.2) | botón **Pausar animaciones** en el footer |
+| `row-gap` | última fila de skills con 68 % vacío | pills en `flex-wrap` centrado / columna de categoría |
+
+## FAIL que se quedan a propósito
+
+| check | motivo |
+| --- | --- |
+| `phone-number` | es un CV: el teléfono es el canal de contacto que publica su autor |
+| `nav`, `cut-text`, `row-lines` | el marquee del header recorta su propio texto por diseño; además pausa con hover y foco |
+| `section-height`, `one-section`, `section-air`, `section-tile`, `container-edges`, `off-grid` | el proyecto usa secciones de altura de contenido separadas por curvas, no la rejilla de 100vh del starter |
+| `no-visual`, `text-only`, `card-visual`, `card-family` | no hay fotografía propia ni mock de producto; las tarjetas son texto a propósito |
+| `shader-lint` | falso positivo: lee `--default-transition-duration` y `input` de `global.css` como nombres reservados de GLSL |
+
+Cualquier intento de "aprobar" esos puntos implica rehacer el site con el starter de la skill
+(`system.css`, `.wrap`, fotos de stock). Se descarta: el objetivo era un CV con identidad propia,
+no una landing comercial.
+
+

@@ -33,7 +33,13 @@ Installed under `.agents/skills/` (versioned with the project, see
 This machine runs macOS 12, so Playwright's own `install-browser` is not
 supported. Use the Chromium 131 build installed at
 `~/Library/Caches/ms-playwright/chromium-1148/chrome-mac/Chromium.app` through
-`.playwright/cli.config.json` (gitignored, machine-specific).
+`.playwright/cli.config.json` (gitignored, machine-specific). Start from
+`docs/playwright-cli.config.example.json`:
+
+```sh
+mkdir -p .playwright
+cp docs/playwright-cli.config.example.json .playwright/cli.config.json
+```
 
 ```sh
 pnpm astro dev --background

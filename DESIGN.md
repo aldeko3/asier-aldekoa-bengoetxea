@@ -164,8 +164,21 @@ usa el token muted correspondiente.
 - Display: **CoasterSans**, solo ≥ 24px y en mayúsculas.
 - Lectura: **Pilcrow Rounded** (Regular/Medium/Semibold/Heavy/Bold) por peso, no por familia nueva.
 - Cuerpo en **minúsculas**: nunca frases largas en `uppercase` (solo etiquetas cortas ≤ 4 palabras).
-- Escala: 48 / 40 / 36 / 24 / 20 / 18 / 16 / 14 / 12.
+- Escala: 60 / 48 / 36 / 24 / 20 / 18 / 16 / 14 / 12.
+- **Jerarquía estricta**: el `<h1>` siempre es mayor que cualquier `<h2>` en el mismo ancho
+  (36px móvil / 60px escritorio frente a 24px / 48px).
 - `text-wrap: balance` en titulares; `pretty` en párrafos.
+
+## Hero
+
+Una sola pantalla, sin segunda sección asomando.
+
+- Fondo: vídeo mudo en bucle **con `poster` obligatorio** (el póster garantiza imagen aunque el
+  códec H.264 o el autoplay fallen) + degradado espresso que protege el texto.
+- Contenido, de abajo arriba: nombre (`h1`), flecha de bajada, "Desarrollador Web", una línea de
+  plataformas (`Microsoft 365 · SharePoint · SPFx · React · TypeScript`) y la acción
+  **Ver proyectos** + enlace **Contacto**.
+- El primer pantallazo siempre contiene un dato duro (plataformas) y una acción.
 
 ## Layout
 
@@ -192,6 +205,7 @@ números de capítulo y controles circulares. Sin esquinas mezcladas dentro del 
 - Hover: tarjeta +2px, botón `translateY(-2px)` + sombra, enlaces con subrayado que se dibuja.
 - Flip de tarjeta: 600ms `rotateY`, disparado por click/Enter/Espacio (es un `<button>`).
 - Todo bajo `@media (prefers-reduced-motion: reduce)`: sin transiciones, sin marquee, vídeos pausados.
+- Botón **Pausar animaciones** en el footer: pausa global vía `html[data-motion="paused"]` (WCAG 2.2.2).
 - Prohibido: `transition: all`, parallax en texto, fade-in por sección, autoplay con sonido.
 
 ## Accessibility (no negociable)
