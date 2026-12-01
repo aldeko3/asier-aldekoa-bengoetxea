@@ -22,3 +22,11 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# Playwright CLI local config (machine-specific browser path)
+.playwright/
+
+# baseline screenshots
+docs/baseline/
