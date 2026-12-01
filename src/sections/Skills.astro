@@ -13,14 +13,14 @@ import skills from "../data/skills.json";
   <div class="mx-auto max-w-5xl">
     <SectionTitle title="Stack Tecnológico" color="text-secondary" number="03" numberBackground="bg-primary" />
 
-    <div class="mt-16 flex flex-col gap-16">
+    <div class="mt-16 flex flex-col gap-14">
       {skills.map((group) => (
-        <div>
-          <h3 class="text-center font-secondary-heavy text-xl uppercase md:text-2xl">
+        <div class="flex flex-col gap-6 lg:grid lg:grid-cols-[15rem_1fr] lg:items-start lg:gap-10">
+          <h3 class="text-center font-secondary-heavy text-xl uppercase md:text-2xl lg:pt-3 lg:text-left">
             {group.category}
           </h3>
 
-          <ul class="mt-8 flex flex-wrap justify-center gap-5">
+          <ul class="flex flex-wrap justify-center gap-4 lg:justify-start">
             {group.skills.map((skill) => (
               <li class="flex w-full items-center gap-4 rounded-2xl border-[3px] border-secondary/45 bg-secondary/10 px-6 py-4 transition-colors duration-200 hover:bg-secondary/15 sm:w-auto">
                 <img

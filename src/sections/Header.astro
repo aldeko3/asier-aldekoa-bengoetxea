@@ -12,7 +12,10 @@ const copies = 8;
 ---
 
 <header class="fixed left-0 top-0 z-30 w-full overflow-hidden bg-primary/95 py-2 text-secondary backdrop-blur-sm font-primary tracking-widest text-xl uppercase">
-  <nav aria-label="Menú principal" class="w-full overflow-hidden">
+  <nav
+    aria-label="Menú principal"
+    class="w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]"
+  >
     <div class="flex w-max animate-marquee">
       {Array.from({ length: copies }, (_, i) => (
         <div

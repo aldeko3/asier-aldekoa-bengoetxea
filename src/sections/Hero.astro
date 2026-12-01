@@ -1,14 +1,16 @@
 ---
+import Button from "../components/Button.astro";
 ---
 
 <main
   id="main"
   data-enter
-  class="relative flex min-h-screen w-full flex-col justify-end gap-12 overflow-hidden bg-primary p-8 pt-24 uppercase font-secondary-bold text-secondary text-2xl supports-[height:100dvh]:min-h-dvh"
+  class="relative flex min-h-screen w-full flex-col justify-end gap-10 overflow-hidden bg-primary px-6 pb-10 pt-24 uppercase font-secondary-bold text-secondary supports-[height:100dvh]:min-h-dvh md:px-10 md:pb-14"
 >
   <video
     class="hero-video hero-video-horizontal"
     src="/videos/HorizontalVideo1.mp4"
+    poster="/videos/HorizontalVideo1-poster.jpg"
     autoplay
     loop
     muted
@@ -21,6 +23,7 @@
   <video
     class="hero-video hero-video-vertical"
     src="/videos/VerticalVideo.mp4"
+    poster="/videos/VerticalVideo-poster.jpg"
     autoplay
     loop
     muted
@@ -31,28 +34,51 @@
     data-hero-video
   ></video>
   <div class="hero-scrim" aria-hidden="true"></div>
-  <div
-    class="relative flex items-center flex-col gap-6 md:flex-row md:items-end md:justify-between"
-  >
-    <h1 class="text-center text-xl md:text-left md:text-4xl">
-      Asier Aldekoa<br />Bengoetxea
-    </h1>
-    <a
-      href="#about"
-      aria-label="Ir a Sobre mí"
-      class="order-last inline-flex min-h-11 min-w-11 items-center justify-center md:order-none"
+
+  <div class="relative flex flex-col gap-8">
+    <div
+      class="flex flex-col items-center gap-6 md:flex-row md:items-end md:justify-between"
     >
-      <img
-        class="animate-float h-12 w-12"
-        src="/icons/MynauiArrowDownCircle.svg"
-        alt=""
-        width="48"
-        height="48"
-      />
-    </a>
-    <p class="text-center text-xl md:text-right md:text-3xl">
-      Desarrollador<br />Web
-    </p>
+      <h1 class="text-center text-4xl leading-none md:text-left md:text-6xl">
+        Asier Aldekoa<br />Bengoetxea
+      </h1>
+      <a
+        href="#about"
+        aria-label="Ir a Sobre mí"
+        class="order-last inline-flex min-h-11 min-w-11 items-center justify-center md:order-none"
+      >
+        <img
+          class="animate-float h-12 w-12"
+          src="/icons/MynauiArrowDownCircle.svg"
+          alt=""
+          width="48"
+          height="48"
+        />
+      </a>
+      <p class="text-center text-xl md:text-right md:text-3xl">
+        Desarrollador<br />Web
+      </p>
+    </div>
+
+    <div
+      class="flex flex-col items-center gap-5 border-t border-secondary/25 pt-6 md:flex-row md:items-center md:justify-between"
+    >
+      <p
+        class="text-center font-secondary-semibold text-xs normal-case tracking-[0.18em] text-on-primary-muted md:text-left"
+      >
+        Microsoft 365 · SharePoint · SPFx · React · TypeScript
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <Button label="Ver proyectos" href="#projects" variant="secondary" />
+        <a
+          href="#contact"
+          class="inline-flex min-h-11 items-center font-secondary-heavy text-sm uppercase tracking-widest text-secondary underline-offset-4 hover:underline"
+        >
+          Contacto
+        </a>
+      </div>
+    </div>
   </div>
 </main>
 
@@ -72,8 +98,9 @@
     z-index: 0;
     background: linear-gradient(
       to top,
-      color-mix(in srgb, var(--color-primary) 72%, transparent),
-      transparent 55%
+      color-mix(in srgb, var(--color-primary) 82%, transparent),
+      color-mix(in srgb, var(--color-primary) 35%, transparent) 60%,
+      transparent
     );
   }
 
