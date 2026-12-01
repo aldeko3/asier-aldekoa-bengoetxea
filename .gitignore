@@ -30,3 +30,7 @@ pnpm-debug.log*
 
 # baseline screenshots
 docs/baseline/
+docs/after/
+
+# taste-skill checker output (browser profiles, crops)
+.taste-skill/

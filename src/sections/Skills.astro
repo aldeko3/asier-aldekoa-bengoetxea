@@ -20,9 +20,9 @@ import skills from "../data/skills.json";
             {group.category}
           </h3>
 
-          <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="mt-8 flex flex-wrap justify-center gap-5">
             {group.skills.map((skill) => (
-              <li class="flex items-center gap-4 rounded-2xl border-[3px] border-secondary/45 bg-secondary/10 px-6 py-4 transition-colors duration-200 hover:bg-secondary/15">
+              <li class="flex w-full items-center gap-4 rounded-2xl border-[3px] border-secondary/45 bg-secondary/10 px-6 py-4 transition-colors duration-200 hover:bg-secondary/15 sm:w-auto">
                 <img
                   src={skill.icon}
                   alt=""

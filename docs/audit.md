@@ -73,3 +73,40 @@ Capturas de referencia: `docs/baseline/baseline-{1440,1024,768,390}.png`.
   secciones numeradas, marquee). No es "slop genérico": el rediseño debe reforzar el sistema, no sustituirlo.
 - Deuda estructural: tokens dispersos (`Layout.astro` + clases ad-hoc + `global.css` vacío).
 - Los carruseles son el punto más frágil (duplicación + JS propio + scroll-snap + 100vw).
+
+---
+
+# Estado tras la primera pasada
+
+## Resuelto
+
+- B1–B8: foco propio en todos los interactivos, `lang="es"`, skip link, enlace del hero con nombre
+  accesible, duplicados del marquee y del carrusel con `inert`, flip cards con `aria-expanded` y
+  `aria-hidden` en la cara oculta, sin `<p>` dentro de `<button>`.
+- A1–A9: insignias con `--color-accent-ink` (4.70:1), metadatos con `--color-primary-muted` (5.87:1),
+  `<h2>` del hero → `<p>`, formulario con `submit` controlado + `role="status"` + `aria-live`,
+  `scroll-margin-top`, `text-md` → `text-base`, `scrollbar-none` eliminado.
+- M1–M10: párrafo de About en minúsculas, `theme-color`, `color-scheme`, preload de fuentes,
+  carrusel duplicado con `inert`, `global.css` es ahora la única fuente de tokens (`@theme` + `@font-face`
+  + base), números de sección `aria-hidden`, `touch-action: manipulation` y tap highlight explícito.
+- Extra: `--animate-float` no existía en `@theme`, así que la flecha del hero no se animaba. Arreglado.
+- Extra: el header fijo tenía texto cream sobre secciones cream al hacer scroll. Ahora tiene fondo
+  espresso translúcido con `backdrop-blur`.
+
+## Hallazgos nuevos
+
+| id | hallazgo | impacto |
+| --- | --- | --- |
+| N1 | Los 2 MP4 del hero son H.264; el Chromium de Playwright no trae ese códec, así que no se pueden verificar automáticamente (ni generar póster) | medio |
+| N2 | `copy-lint` de `design-taste-frontend`: 0 FAIL, 1 WARN (`copy-stat-strip`: los números 1–4 de las flip cards se leen como tira de cifras) | bajo |
+| N3 | `dist/` está en `.gitignore` (correcto), pero el `dist/` del repo se generó antes; no se versiona | informativo |
+
+## Verificación
+
+- `pnpm build`: OK, 1 página, sin warnings.
+- Consola en navegador: 0 errores, 0 warnings tras recarga limpia.
+- `overflowX = 0` a 390 px.
+- Orden de encabezados: `h1 → h2 → h2 → h3…` sin saltos.
+- Contraste: todas las combinaciones de texto pasan AA; bordes de tarjeta a `primary/45` (~3:1).
+- `copy-lint`: 0 FAIL.
+

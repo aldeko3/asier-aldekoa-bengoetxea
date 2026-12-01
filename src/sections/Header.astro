@@ -1,9 +1,11 @@
 ---
 const links = [
-  { href: '#', label: 'Inicio' },
+  { href: '#main', label: 'Inicio' },
   { href: '#about', label: 'Sobre mí' },
   { href: '#skills', label: 'Habilidades' },
   { href: '#projects', label: 'Proyectos' },
+  { href: '#experience', label: 'Experiencia' },
+  { href: '#contact', label: 'Contacto' },
 ];
 
 const copies = 8;
@@ -33,7 +35,8 @@ const copies = 8;
 </header>
 
 <style>
-  .animate-marquee:hover {
+  .animate-marquee:hover,
+  .animate-marquee:focus-within {
     animation-play-state: paused;
   }
 

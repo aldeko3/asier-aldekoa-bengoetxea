@@ -155,15 +155,15 @@
 /* ─── Componentes compartidos ─────────────────────────────────────────── */
 .skip-link {
   position: absolute;
-  left: -9999px;
   top: 0;
+  left: 1rem;
   z-index: 50;
+  transform: translateY(-200%);
 }
 
 .skip-link:focus-visible {
   position: fixed;
-  left: 1rem;
-  top: 1rem;
+  transform: translateY(0);
   padding: 0.75rem 1.25rem;
   border-radius: 0.75rem;
   background-color: var(--color-secondary);
@@ -215,4 +215,12 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Pausa manual del movimiento continuo (WCAG 2.2.2) */
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
 }

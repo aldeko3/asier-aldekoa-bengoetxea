@@ -16,6 +16,11 @@ const { number, title, text, hint } = Astro.props;
       <strong class="font-secondary-heavy text-center text-lg uppercase leading-snug">
         {title}
       </strong>
+      {hint && (
+        <span class="card-hint font-secondary-heavy" aria-hidden="true">
+          {hint}
+        </span>
+      )}
     </span>
     <span
       class="flip-face flip-back border-[3px] border-primary text-primary"
@@ -27,7 +32,6 @@ const { number, title, text, hint } = Astro.props;
       </span>
     </span>
   </button>
-  {hint && <span class="card-hint font-secondary-heavy">{hint}</span>}
 </li>
 
 <style>
@@ -78,8 +82,8 @@ const { number, title, text, hint } = Astro.props;
 
   .card-hint {
     position: absolute;
-    right: -0.75rem;
-    bottom: 1.5rem;
+    right: 1.1rem;
+    bottom: 1.1rem;
     z-index: 10;
     padding: 0.4rem 1rem;
     border-radius: 9999px;
@@ -119,7 +123,7 @@ const { number, title, text, hint } = Astro.props;
     visibility: hidden;
   }
 
-  .flip-inner.is-flipped ~ .card-hint {
+  .flip-inner.is-flipped .card-hint {
     opacity: 0;
     transition: none;
   }
