@@ -10,17 +10,21 @@ const { number, title, text, hint } = Astro.props;
 ---
 
 <li class="flip-card">
-  <button type="button" class="flip-inner" data-flip>
+  <button type="button" class="flip-inner" data-flip aria-expanded="false">
     <span class="flip-face flip-front bg-primary text-secondary">
       <span class="card-number font-secondary-heavy">{number}</span>
       <strong class="font-secondary-heavy text-center text-lg uppercase leading-snug">
         {title}
       </strong>
     </span>
-    <span class="flip-face flip-back border-[3px] border-primary text-primary">
-      <p class="font-secondary-heavy text-center text-md leading-relaxed uppercase">
+    <span
+      class="flip-face flip-back border-[3px] border-primary text-primary"
+      data-flip-back
+      aria-hidden="true"
+    >
+      <span class="text-center font-secondary-medium text-base uppercase leading-relaxed">
         {text}
-      </p>
+      </span>
     </span>
   </button>
   {hint && <span class="card-hint font-secondary-heavy">{hint}</span>}
@@ -79,7 +83,7 @@ const { number, title, text, hint } = Astro.props;
     z-index: 10;
     padding: 0.4rem 1rem;
     border-radius: 9999px;
-    background-color: var(--color-tertiary);
+    background-color: var(--color-accent-ink);
     color: var(--color-secondary);
     font-size: 0.7rem;
     line-height: 1;
@@ -141,9 +145,13 @@ const { number, title, text, hint } = Astro.props;
 </style>
 
 <script>
-  document.querySelectorAll('[data-flip]').forEach((el) => {
+  document.querySelectorAll<HTMLButtonElement>('[data-flip]').forEach((el) => {
     el.addEventListener('click', () => {
-      el.classList.toggle('is-flipped');
+      const flipped = el.classList.toggle('is-flipped');
+      el.setAttribute('aria-expanded', String(flipped));
+
+      const back = el.querySelector<HTMLElement>('[data-flip-back]');
+      back?.setAttribute('aria-hidden', String(!flipped));
     });
   });
 </script>

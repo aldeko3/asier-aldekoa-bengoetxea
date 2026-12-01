@@ -22,15 +22,16 @@ const projectRows = Array.from({ length: 3 }).flatMap((_, group) =>
 
   <div class="relative mt-16">
     <ul
-      class="projects-carousel -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[3.75rem] py-4 scrollbar-none"
+      class="projects-carousel -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[3.75rem] py-4"
       data-carousel
     >
       {projectRows.map(({ group, project }) => (
         <li
-          class="project-card flex flex-col rounded-3xl border-[3px] border-primary/30 bg-primary/5 p-8"
+          class="project-card flex flex-col rounded-3xl border-[3px] border-primary/45 bg-primary/5 p-8 transition-transform duration-200 hover:-translate-y-0.5"
           aria-hidden={group > 0 ? "true" : undefined}
+          inert={group > 0 ? true : undefined}
         >
-          <span class="self-start rounded-xl bg-tertiary px-4 py-1 font-secondary-heavy text-sm uppercase text-secondary">
+          <span class="self-start rounded-xl bg-accent-ink px-4 py-1 font-secondary-heavy text-sm uppercase text-secondary">
             {project.type}
           </span>
 

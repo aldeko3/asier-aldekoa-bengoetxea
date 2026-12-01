@@ -9,16 +9,20 @@ const links = [
 const copies = 8;
 ---
 
-<header class="fixed left-0 top-0 z-10 w-full overflow-hidden text-secondary font-primary py-2 tracking-widest text-xl uppercase">
+<header class="fixed left-0 top-0 z-30 w-full overflow-hidden bg-primary/95 py-2 text-secondary backdrop-blur-sm font-primary tracking-widest text-xl uppercase">
   <nav aria-label="Menú principal" class="w-full overflow-hidden">
     <div class="flex w-max animate-marquee">
       {Array.from({ length: copies }, (_, i) => (
         <div
           class="flex items-center gap-10 pr-10 whitespace-nowrap"
           aria-hidden={i > 0 ? 'true' : undefined}
+          inert={i > 0 ? true : undefined}
         >
           {links.map((link) => (
-            <a href={link.href} class="text-inherit no-underline transition-opacity duration-200 hover:opacity-70">
+            <a
+              href={link.href}
+              class="inline-flex min-h-11 items-center text-inherit no-underline decoration-2 underline-offset-4 transition-colors duration-200 hover:underline"
+            >
               {link.label}
             </a>
           ))}

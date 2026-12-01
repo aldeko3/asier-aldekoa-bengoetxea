@@ -1,1 +1,218 @@
 @import "tailwindcss";
+
+/* ─── Fuentes ─────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "CoasterSans";
+  src: url("/fonts/CoasterSans/CoasterSans-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PilcrowRoundedBold";
+  src: url("/fonts/PilcrowRounded/PilcrowRounded-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PilcrowRoundedHeavy";
+  src: url("/fonts/PilcrowRounded/PilcrowRounded-Heavy.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PilcrowRoundedMedium";
+  src: url("/fonts/PilcrowRounded/PilcrowRounded-Medium.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PilcrowRoundedRegular";
+  src: url("/fonts/PilcrowRounded/PilcrowRounded-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PilcrowRoundedSemibold";
+  src: url("/fonts/PilcrowRounded/PilcrowRounded-Semibold.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PilcrowRoundedVariable";
+  src: url("/fonts/PilcrowRounded/PilcrowRounded-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Tokens (ver DESIGN.md) ──────────────────────────────────────────── */
+@theme {
+  --color-primary: #4c2622; /* Espresso */
+  --color-secondary: #efe9cf; /* Vanilla Cream */
+  --color-tertiary: #fb3640; /* Strawberry: superficies grandes */
+  --color-accent: #fb3640; /* alias explícito */
+  --color-accent-ink: #c4262f; /* fresa accesible para texto (4.70:1) */
+  --color-primary-muted: #70504a; /* metadatos sobre cream (5.87:1) */
+  --color-on-primary-muted: #cfc7ab; /* metadatos sobre espresso (7.4:1) */
+
+  --font-primary: "CoasterSans", sans-serif;
+  --font-secondary-bold: "PilcrowRoundedBold", sans-serif;
+  --font-secondary-heavy: "PilcrowRoundedHeavy", sans-serif;
+  --font-secondary-medium: "PilcrowRoundedMedium", sans-serif;
+  --font-secondary-regular: "PilcrowRoundedRegular", sans-serif;
+  --font-secondary-semibold: "PilcrowRoundedSemibold", sans-serif;
+  --font-secondary-variable: "PilcrowRoundedVariable", sans-serif;
+
+  --animate-marquee: marquee 20s linear infinite;
+  --animate-float: float 3s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-12.5%);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* ─── Base ────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: color-mix(in srgb, var(--color-accent-ink) 25%, transparent);
+  }
+
+  html,
+  body {
+    margin: 0;
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    font-family: var(--font-secondary-regular);
+    touch-action: manipulation;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Ancla bajo el header fijo */
+  section[id],
+  main[id] {
+    scroll-margin-top: 5rem;
+  }
+
+  /* Foco propio: el outline UA no llega a 3:1 sobre cream */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-ink);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+}
+
+/* ─── Componentes compartidos ─────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 50;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  font-family: var(--font-secondary-heavy);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Entrada del hero: una sola vez, sin parallax ni reveals por sección */
+@media (prefers-reduced-motion: no-preference) {
+  [data-enter] {
+    animation: enter 500ms ease-out both;
+  }
+
+  [data-enter] > * {
+    animation: enter 500ms ease-out both;
+  }
+
+  [data-enter] > *:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  [data-enter] > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

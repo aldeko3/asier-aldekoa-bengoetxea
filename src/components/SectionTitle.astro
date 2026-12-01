@@ -31,6 +31,10 @@ const numberClasses = [
 ---
 
 <h2 class={`text-center font-primary text-4xl uppercase md:text-5xl ${color}`}>
-  {number && <span class={numberClasses}>{number}</span>}
+  {number && (
+    <span class={numberClasses} aria-hidden="true">
+      {number}
+    </span>
+  )}
   <span class="block">{title}</span>
 </h2>

@@ -4,7 +4,7 @@ import SectionTitle from "../components/SectionTitle.astro";
 import Button from "../components/Button.astro";
 
 const inputClasses =
-  "border-[3px] border-secondary rounded-xl bg-transparent px-4 py-3 font-secondary-regular text-lg uppercase text-secondary outline-none transition placeholder:uppercase placeholder:text-secondary/50 focus:border-secondary";
+  "border-[3px] border-secondary rounded-xl bg-transparent px-4 py-3 font-secondary-regular text-lg text-secondary transition placeholder:text-secondary/60 focus-visible:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary";
 ---
 
 <CurvedSeparator backgroundColor="bg-primary" pathColor="text-secondary" />
@@ -26,7 +26,7 @@ const inputClasses =
 
         <div class="mt-8 flex flex-col gap-6">
           <div class="border-l-[3px] border-primary pl-5">
-            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary/60">
+            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary-muted">
               Ubicación
             </p>
             <p class="mt-1 font-secondary-heavy text-lg uppercase">
@@ -35,7 +35,7 @@ const inputClasses =
           </div>
 
           <div class="border-l-[3px] border-primary pl-5">
-            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary/60">
+            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary-muted">
               Teléfono
             </p>
             <a
@@ -47,7 +47,7 @@ const inputClasses =
           </div>
 
           <div class="border-l-[3px] border-primary pl-5">
-            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary/60">
+            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary-muted">
               Email
             </p>
             <a
@@ -59,7 +59,7 @@ const inputClasses =
           </div>
 
           <div class="border-l-[3px] border-primary pl-5">
-            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary/60">
+            <p class="font-secondary-regular text-sm uppercase tracking-widest text-primary-muted">
               LinkedIn
             </p>
             <a
@@ -75,9 +75,9 @@ const inputClasses =
       </div>
 
       <form
+        id="contact-form"
         action="mailto:aaldekoaben@gmail.com"
         method="post"
-        enctype="text/plain"
         class="relative rounded-3xl bg-primary px-7 py-7 text-secondary"
       >
         <span
@@ -109,6 +109,8 @@ const inputClasses =
               id="email"
               type="email"
               name="email"
+              inputmode="email"
+              spellcheck="false"
               autocomplete="email"
               required
               placeholder="nombre@correo.com"
@@ -131,8 +133,46 @@ const inputClasses =
           </label>
 
           <Button label="Enviar" type="submit" class="mt-2 self-start" />
+
+          <p
+            id="contact-status"
+            role="status"
+            aria-live="polite"
+            class="min-h-5 font-secondary-regular text-sm uppercase tracking-widest text-on-primary-muted"
+          >
+          </p>
         </div>
       </form>
     </div>
   </div>
 </section>
+
+<script>
+  const form = document.getElementById("contact-form") as HTMLFormElement | null;
+  const status = document.getElementById("contact-status");
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) {
+      if (status) status.textContent = "Revisa los campos marcados.";
+      return;
+    }
+
+    const data = new FormData(form);
+    const nombre = String(data.get("nombre") ?? "");
+    const email = String(data.get("email") ?? "");
+    const mensaje = String(data.get("mensaje") ?? "");
+
+    const subject = `Contacto web — ${nombre}`;
+    const body = `${mensaje}\n\n— ${nombre} (${email})`;
+
+    window.location.href = `mailto:aaldekoaben@gmail.com?subject=${encodeURIComponent(
+      subject
+    )}&body=${encodeURIComponent(body)}`;
+
+    if (status) {
+      status.textContent = "Abriendo tu aplicación de correo…";
+    }
+  });
+</script>

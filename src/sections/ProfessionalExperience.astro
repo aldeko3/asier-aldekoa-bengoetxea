@@ -34,7 +34,7 @@ import SectionTitle from "../components/SectionTitle.astro";
                 {job.company}
               </p>
 
-              <p class="font-secondary-heavy text-md uppercase text-primary">
+              <p class="font-secondary-heavy text-base uppercase text-primary">
                 {job.period} · {job.location}
               </p>
 
@@ -44,7 +44,7 @@ import SectionTitle from "../components/SectionTitle.astro";
 
               <div>
                 <ul
-                  class="experience-carousel -mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[3.75rem] py-6 scrollbar-none sm:grid sm:grid-cols-4 sm:snap-none sm:overflow-visible sm:px-0 sm:mx-0"
+                  class="experience-carousel -mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[3.75rem] py-6 sm:grid sm:grid-cols-4 sm:snap-none sm:overflow-visible sm:px-0 sm:mx-0"
                   data-carousel
                 >
                   {job.bullets.map((b, bulletIndex) => (
