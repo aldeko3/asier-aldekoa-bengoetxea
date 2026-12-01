@@ -145,6 +145,13 @@
     border-radius: 2px;
   }
 
+  /* Sobre los mundos espresso el anillo cambia a cream (10.7:1) */
+  header :focus-visible,
+  footer :focus-visible,
+  main#main :focus-visible {
+    outline-color: var(--color-secondary);
+  }
+
   img,
   svg,
   video {

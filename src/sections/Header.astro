@@ -35,9 +35,15 @@ const copies = 8;
 </header>
 
 <style>
-  .animate-marquee:hover,
-  .animate-marquee:focus-within {
+  .animate-marquee:hover {
     animation-play-state: paused;
+  }
+
+  /* Con foco por teclado el marquee vuelve al origen: el enlace enfocado
+     siempre queda dentro de la pantalla. */
+  .animate-marquee:focus-within {
+    animation: none;
+    transform: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
