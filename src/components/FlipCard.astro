@@ -3,9 +3,10 @@ interface Props {
   number: number;
   title: string;
   text: string;
+  hint?: string;
 }
 
-const { number, title, text } = Astro.props;
+const { number, title, text, hint } = Astro.props;
 ---
 
 <li class="flip-card">
@@ -22,10 +23,12 @@ const { number, title, text } = Astro.props;
       </p>
     </span>
   </button>
+  {hint && <span class="card-hint font-secondary-heavy">{hint}</span>}
 </li>
 
 <style>
   .flip-card {
+    position: relative;
     perspective: 1000px;
     width: 100%;
     max-width: 20rem;
@@ -69,6 +72,26 @@ const { number, title, text } = Astro.props;
     transform: rotateY(180deg);
   }
 
+  .card-hint {
+    position: absolute;
+    right: -0.75rem;
+    bottom: 1.5rem;
+    z-index: 10;
+    padding: 0.4rem 1rem;
+    border-radius: 9999px;
+    background-color: var(--color-tertiary);
+    color: var(--color-secondary);
+    font-size: 0.7rem;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+    box-shadow: 0 6px 14px rgb(0 0 0 / 0.25);
+    opacity: 1;
+    transition: opacity 0.3s ease 1s;
+  }
+
   .card-number {
     position: absolute;
     top: 2rem;
@@ -92,6 +115,11 @@ const { number, title, text } = Astro.props;
     visibility: hidden;
   }
 
+  .flip-inner.is-flipped ~ .card-hint {
+    opacity: 0;
+    transition: none;
+  }
+
   .flip-front::after {
     content: "";
     position: absolute;
@@ -103,6 +131,10 @@ const { number, title, text } = Astro.props;
 
   @media (prefers-reduced-motion: reduce) {
     .flip-inner {
+      transition: none;
+    }
+
+    .card-hint {
       transition: none;
     }
   }

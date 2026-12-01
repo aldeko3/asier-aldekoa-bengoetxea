@@ -4,7 +4,7 @@ import SectionTitle from "../components/SectionTitle.astro";
 import Button from "../components/Button.astro";
 
 const inputClasses =
-  "border-[3px] border-secondary rounded-xl bg-transparent px-4 py-3 font-secondary-regular text-lg uppercase text-secondary outline-none transition placeholder:uppercase placeholder:text-secondary/40 focus:border-secondary";
+  "border-[3px] border-secondary rounded-xl bg-transparent px-4 py-3 font-secondary-regular text-lg uppercase text-secondary outline-none transition placeholder:uppercase placeholder:text-secondary/50 focus:border-secondary";
 ---
 
 <CurvedSeparator backgroundColor="bg-primary" pathColor="text-secondary" />
@@ -86,41 +86,46 @@ const inputClasses =
         ></span>
 
         <div class="relative flex flex-col gap-6">
-          <label class="flex flex-col gap-2">
+          <label class="flex flex-col gap-2" for="nombre">
             <span class="font-secondary-heavy text-sm uppercase tracking-widest">
               Nombre
             </span>
             <input
+              id="nombre"
               type="text"
               name="nombre"
+              autocomplete="name"
               required
-              placeholder="Tu nombre"
+              placeholder="Asier Aldekoa"
               class={inputClasses}
             />
           </label>
 
-          <label class="flex flex-col gap-2">
+          <label class="flex flex-col gap-2" for="email">
             <span class="font-secondary-heavy text-sm uppercase tracking-widest">
               Email
             </span>
             <input
+              id="email"
               type="email"
               name="email"
+              autocomplete="email"
               required
-              placeholder="Tu email"
+              placeholder="nombre@correo.com"
               class={inputClasses}
             />
           </label>
 
-          <label class="flex flex-col gap-2">
+          <label class="flex flex-col gap-2" for="mensaje">
             <span class="font-secondary-heavy text-sm uppercase tracking-widest">
               Mensaje
             </span>
             <textarea
+              id="mensaje"
               name="mensaje"
               rows="5"
               required
-              placeholder="Escribe tu mensaje"
+              placeholder="Hola Asier, me gustaría hablar sobre…"
               class={`${inputClasses} resize-none`}
             ></textarea>
           </label>

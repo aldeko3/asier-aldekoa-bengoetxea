@@ -23,7 +23,7 @@ import SectionTitle from "../components/SectionTitle.astro";
 
       <ol class="space-y-12">
         {
-          experience.map((job) => (
+          experience.map((job, jobIndex) => (
             <li class="relative text-center sm:pl-12 sm:text-left">
               <span
                 aria-hidden="true"
@@ -47,8 +47,13 @@ import SectionTitle from "../components/SectionTitle.astro";
                   class="experience-carousel -mx-6 mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto px-[3.75rem] py-6 scrollbar-none sm:grid sm:grid-cols-4 sm:snap-none sm:overflow-visible sm:px-0 sm:mx-0"
                   data-carousel
                 >
-                  {job.bullets.map((b) => (
-                    <FlipCard number={b.number} title={b.title} text={b.text} />
+                  {job.bullets.map((b, bulletIndex) => (
+                    <FlipCard
+                      number={b.number}
+                      title={b.title}
+                      text={b.text}
+                      hint={jobIndex === 0 && bulletIndex === 0 ? "Pulsa para ver detalle" : undefined}
+                    />
                   ))}
                 </ul>
 
