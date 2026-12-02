@@ -1,42 +1,60 @@
 <main
-  class="relative flex min-h-screen w-full flex-col justify-end gap-12 bg-primary p-8 uppercase font-secondary-bold text-secondary text-2xl supports-[height:100dvh]:min-h-dvh"
+  id="main"
+  data-enter
+  class="relative flex min-h-screen w-full flex-col justify-end gap-10 overflow-hidden bg-primary px-6 pb-10 pt-24 uppercase font-secondary-bold text-secondary supports-[height:100dvh]:min-h-dvh md:px-10 md:pb-14"
 >
   <video
     class="hero-video hero-video-horizontal"
     src="/videos/HorizontalVideo1.mp4"
+    poster="/videos/HorizontalVideo1-poster.jpg"
     autoplay
     loop
     muted
     playsinline
+    preload="metadata"
     aria-hidden="true"
+    tabindex="-1"
+    data-hero-video
   ></video>
   <video
     class="hero-video hero-video-vertical"
     src="/videos/VerticalVideo.mp4"
+    poster="/videos/VerticalVideo-poster.jpg"
     autoplay
     loop
     muted
     playsinline
+    preload="metadata"
     aria-hidden="true"
+    tabindex="-1"
+    data-hero-video
   ></video>
-  <div
-    class="relative flex items-center flex-col gap-6 md:flex-row md:items-end md:justify-between"
-  >
-    <h1 class="text-center text-xl md:text-left md:text-4xl">
-      Asier Aldekoa<br />Bengoetxea
-    </h1>
-    <a href="#about" class="order-last md:order-none">
-      <img
-        class="animate-float h-12 w-12"
-        src="/icons/MynauiArrowDownCircle.svg"
-        alt=""
-        width="48"
-        height="48"
-      />
-    </a>
-    <h2 class="text-center text-xl md:text-right md:text-3xl">
-      Desarrollador<br />Web
-    </h2>
+  <div class="hero-scrim" aria-hidden="true"></div>
+
+  <div class="relative flex flex-col gap-8">
+    <div
+      class="flex flex-col items-center gap-6 md:flex-row md:items-end md:justify-between"
+    >
+      <h1 class="text-center text-4xl leading-none md:text-left md:text-6xl">
+        Asier Aldekoa<br />Bengoetxea
+      </h1>
+      <a
+        href="#about"
+        aria-label="Ir a Sobre mí"
+        class="order-last inline-flex min-h-11 min-w-11 items-center justify-center md:order-none"
+      >
+        <img
+          class="animate-float h-12 w-12"
+          src="/icons/MynauiArrowDownCircle.svg"
+          alt=""
+          width="48"
+          height="48"
+        />
+      </a>
+      <p class="text-center text-xl md:text-right md:text-3xl">
+        Desarrollador<br />Web
+      </p>
+    </div>
   </div>
 </main>
 
@@ -48,6 +66,18 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+      to top,
+      color-mix(in srgb, var(--color-primary) 82%, transparent),
+      color-mix(in srgb, var(--color-primary) 35%, transparent) 60%,
+      transparent
+    );
   }
 
   .hero-video-horizontal {
@@ -67,24 +97,23 @@
       display: block;
     }
   }
-
-  .animate-float {
-    animation: float 3s ease-in-out infinite;
-  }
-
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-10px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animate-float {
-      animation: none;
-    }
-  }
 </style>
+
+<script>
+  // Los bucles decorativos se detienen si el usuario pide menos movimiento.
+  const videos = document.querySelectorAll<HTMLVideoElement>('[data-hero-video]');
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const applyMotionPreference = () => {
+    videos.forEach((video) => {
+      if (motionQuery.matches) {
+        video.pause();
+      } else {
+        video.play().catch(() => {});
+      }
+    });
+  };
+
+  applyMotionPreference();
+  motionQuery.addEventListener('change', applyMotionPreference);
+</script>
